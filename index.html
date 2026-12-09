@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhotoMotion AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080d18;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #202b40;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #62c5ff;
+}
+
+.logo span {
+    color: white;
+}
+
+.tag {
+    color: #a5b5ca;
+    font-size: 13px;
+}
+
+main {
+    max-width: 950px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 6vw, 52px);
+    margin-bottom: 14px;
+}
+
+.hero h1 span {
+    color: #62c5ff;
+}
+
+.hero p {
+    color: #9aabc2;
+    line-height: 1.6;
+}
+
+.panel {
+    background: #111b2d;
+    border: 1px solid #273750;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 17px;
+}
+
+.upload {
+    border: 2px dashed #41678c;
+    border-radius: 14px;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    padding: 20px;
+    background: #0c1626;
+}
+
+.upload:hover {
+    border-color: #62c5ff;
+}
+
+.upload .icon {
+    font-size: 43px;
+    margin-bottom: 12px;
+}
+
+.upload p {
+    color: #9aabc2;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+#photoPreview {
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-top: 18px;
+    display: none;
+}
+
+textarea {
+    width: 100%;
+    min-height: 120px;
+    resize: vertical;
+    background: #0b1423;
+    color: white;
+    border: 1px solid #344762;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 15px;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #62c5ff;
+}
+
+.examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 13px;
+}
+
+.example {
+    background: #1b2c43;
+    border: 1px solid #344762;
+    color: #b8dfff;
+    border-radius: 20px;
+    padding: 9px 13px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.example:hover {
+    background: #294968;
+}
+
+.generate {
+    width: 100%;
+    padding: 17px;
+    background: linear-gradient(90deg, #258bdc, #52c9ff);
+    color: #06101d;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.generate:hover {
+    opacity: 0.9;
+}
+
+.generate:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.status {
+    text-align: center;
+    color: #62c5ff;
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+#videoPreview {
+    width: 100%;
+    border-radius: 12px;
+    display: none;
+    margin-top: 15px;
+}
+
+.download {
+    display: none;
+    text-align: center;
+    background: #173b36;
+    color: #7fffd4;
+    padding: 13px;
+    border-radius: 10px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    color: #71839b;
+    padding: 30px;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 18px;
+    }
+    main {
+        margin: 20px auto;
+        padding: 14px;
+    }
+    .panel {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PhotoMotion<span> AI</span></div>
+    <div class="tag">AI Photo Animation</div>
+</header>
+
+<main>
+
+<section class="hero">
+    <h1>Bring Your Photos <span>To Life.</span></h1>
+    <p>Upload a photo. Describe the movement. Let AI turn your imagination into video.</p>
+</section>
+
+<section class="panel">
+    <h2>01. Upload your photo</h2>
+
+    <label class="upload" for="photoInput">
+        <div class="icon">📸</div>
+        <strong>Click to upload your photo</strong>
+        <p>PNG, JPG, JPEG or WEBP</p>
+    </label>
+
+    <input type="file" id="photoInput" accept="image/png,image/jpeg,image/webp">
+
+    <img id="photoPreview" alt="Uploaded photo preview">
+</section>
+
+<section class="panel">
+    <h2>02. Describe the movement</h2>
+
+    <textarea id="prompt" placeholder="Example: Make the person slowly turn around, smile and wave at the camera. Keep the background realistic."></textarea>
+
+    <div class="examples">
+        <button class="example" onclick="setPrompt('Make the person walk naturally towards the camera.')">🚶 Walking</button>
+        <button class="example" onclick="setPrompt('Make the person smile and wave at the camera.')">👋 Waving</button>
+        <button class="example" onclick="setPrompt('Make the camera slowly zoom in while the subject moves naturally.')">🎥 Cinematic zoom</button>
+        <button class="example" onclick="setPrompt('Make the clouds move slowly and the trees sway in the wind.')">🌳 Nature movement</button>
+        <button class="example" onclick="setPrompt('Make the subject turn around slowly.')">🔄 Turn around</button>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>03. Generate your video</h2>
+
+    <button class="generate" id="generateBtn" onclick="generateVideo()">
+        ✨ Generate AI Video
+    </button>
+
+    <div class="status" id="status">
+        Your video will appear here.
+    </div>
+
+    <video id="videoPreview" controls playsinline></video>
+
+    <a id="downloadBtn" class="download" download="PhotoMotion-AI.mp4">
+        ⬇ Download Video
+    </a>
+</section>
+
+</main>
+
+<footer>
+    PhotoMotion AI · Turn imagination into motion.
+</footer>
+
+<script>
+const photoInput = document.getElementById("photoInput");
+const photoPreview = document.getElementById("photoPreview");
+const promptInput = document.getElementById("prompt");
+const statusBox = document.getElementById("status");
+
+let selectedPhoto = null;
+
+photoInput.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        return;
+    }
+
+    selectedPhoto = file;
+
+    photoPreview.src = URL.createObjectURL(file);
+    photoPreview.style.display = "block";
+
+    statusBox.textContent = "Photo uploaded successfully! Ready for animation.";
+});
+
+function setPrompt(text) {
+    promptInput.value = text;
+}
+
+async function generateVideo() {
+
+    if (!selectedPhoto) {
+        alert("Please upload a photo first!");
+        return;
+    }
+
+    if (!promptInput.value.trim()) {
+        alert("Please describe the movement!");
+        return;
+    }
+
+    const button = document.getElementById("generateBtn");
+
+    button.disabled = true;
+    button.textContent = "Preparing...";
+    
+    statusBox.textContent =
+        "Your photo and movement instructions are ready. Connect an AI video API to generate your video.";
+
+    button.disabled = false;
+    button.textContent = "✨ Generate AI Video";
+}
+
+// API CONNECTION WILL BE ADDED NEXT.
+// Never put a private API key in this public HTML file.
+</script>
+
+</body>
+</html>
